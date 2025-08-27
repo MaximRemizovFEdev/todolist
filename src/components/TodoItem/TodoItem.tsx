@@ -1,4 +1,5 @@
 import type { Todo } from "@/types/todoTypes";
+import { Checkbox } from "../Checkbox/Checkbox";
 
 type TodoItemProps = {
   todo: Todo;
@@ -6,11 +7,12 @@ type TodoItemProps = {
 
 export default function TodoItem({ todo }: TodoItemProps) {
   const hasLongDescription = (todo.description?.length ?? 0) > 50;
+
   const truncated = hasLongDescription
     ? `${todo.description!.slice(0, 50)}…`
     : todo.description ?? "";
 
-  const formattedDate = (() => {
+  const formattedDate = () => {
     if (!todo.createdAt) return "";
     try {
       const d = new Date(todo.createdAt);
@@ -18,7 +20,7 @@ export default function TodoItem({ todo }: TodoItemProps) {
     } catch {
       return todo.createdAt;
     }
-  })();
+  };
 
   return (
     <li
@@ -38,7 +40,7 @@ export default function TodoItem({ todo }: TodoItemProps) {
       "
     >
       <div className="flex items-center gap-2">
-        <input type="checkbox" checked={todo.completed} readOnly />
+        <Checkbox checked={todo.completed} />
         <span className={todo.completed ? "line-through ml-1" : "ml-1"}>
           {todo.title}
         </span>
@@ -63,7 +65,7 @@ export default function TodoItem({ todo }: TodoItemProps) {
         </div>
       )}
 
-      {(todo.tags?.length || formattedDate) && (
+      {(todo.tags?.length || formattedDate()) && (
         <div className="flex flex-wrap items-center gap-2 border-t border-white/15 pt-2 text-xs text-foreground/80">
           {todo.tags?.length ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -77,7 +79,7 @@ export default function TodoItem({ todo }: TodoItemProps) {
               ))}
             </div>
           ) : null}
-          {formattedDate && <span className="ml-auto opacity-80">{formattedDate}</span>}
+          {formattedDate && <span className="ml-auto opacity-80">{formattedDate()}</span>}
         </div>
       )}
     </li>
