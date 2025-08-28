@@ -1,42 +1,34 @@
 "use client";
 
 import { getBool } from "@/api/TodoApi";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
+import { CheckedIcon } from "./CheckedIcon";
+import { UncheckedIcon } from "./UncheckedIcon";
 
 type CheckboxProps = {
-  checked: boolean;
-  onChange?: (checked: boolean) => void;
+  id: number;
+  value: boolean;
 };
 
-export const Checkbox = ({ checked, onChange }: CheckboxProps) => {
-  const [isChecked, setIsChecked] = useState(checked);
-  
+export const Checkbox = memo(({ id, value }: CheckboxProps) => {
+  const [isChecked, setIsChecked] = useState(value);
+
   useEffect(() => {
-    setIsChecked(checked);
-  }, [checked]);
-  
-  const handleClick = async () => {
-    const newChecked = !isChecked; // инвертируем текущее состояние
-    
-    if (onChange) {
-      onChange(newChecked);
-    } else {
-      try {
-        const res = await getBool(newChecked);
-        console.log('API response:', res.data);
-        setIsChecked(res.data); // используем ответ из API
-      } catch (error) {
-        console.error('Error calling getBool:', error);
-      }
+    setIsChecked(value);
+  }, [value]);
+
+  const handleCheck = async (): Promise<void> => {
+    try {
+      const res = await getBool(isChecked).then(res => res.value); // по приколу на серве инвертрую
+      setIsChecked(res);
+    } catch (error) {
+      console.error('Error calling getBool:', error);
     }
   };
 
   return (
-    <input
-      type="checkbox"
-      checked={isChecked}
-      onClick={handleClick}
-      readOnly // ← важно! предотвращает стандартное поведение
-    />
+    <div onClick={handleCheck}>
+      {isChecked ? <CheckedIcon /> : <UncheckedIcon />}
+    </div>
   );
-};
+});

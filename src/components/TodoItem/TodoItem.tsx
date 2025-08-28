@@ -40,7 +40,7 @@ export default function TodoItem({ todo }: TodoItemProps) {
       "
     >
       <div className="flex items-center gap-2">
-        <Checkbox checked={todo.completed} />
+        <Checkbox value={todo.completed} id={todo.id} />
         <span className={todo.completed ? "line-through ml-1" : "ml-1"}>
           {todo.title}
         </span>
@@ -79,7 +79,9 @@ export default function TodoItem({ todo }: TodoItemProps) {
               ))}
             </div>
           ) : null}
-          {formattedDate && <span className="ml-auto opacity-80">{formattedDate()}</span>}
+          {formattedDate && (
+            <span className="ml-auto opacity-80">{formattedDate()}</span>
+          )}
         </div>
       )}
     </li>

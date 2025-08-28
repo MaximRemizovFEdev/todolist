@@ -7,7 +7,7 @@ export const getTodos = async <T>(): Promise<T> => {
   return response.json();
 };
 
-export const getBool = async (value: boolean): Promise<{ data: boolean }> => {
+export const getBool = async (value: boolean): Promise<{ value: boolean }> => {
   const response = await fetch(`${BASE_URL}/api/get-bool`, {
     cache: "no-store",
     body: JSON.stringify({ value }),
