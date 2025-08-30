@@ -27,7 +27,7 @@ export const Checkbox = memo(({ id, value }: CheckboxProps) => {
   };
 
   return (
-    <div onClick={handleCheck}>
+    <div role="checkbox" onClick={handleCheck}>
       {isChecked ? <CheckedIcon /> : <UncheckedIcon />}
     </div>
   );
